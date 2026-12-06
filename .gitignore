@@ -1,0 +1,9 @@
+build/
+out/
+cmake-build-*/
+.exe
+.dll
+.o
+.obj
+.vscode/
+CmakeLists.txt

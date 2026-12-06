@@ -1,0 +1,18 @@
+#include <iostream>
+
+int main() {
+    
+    int oldA = 0;
+    int a = 1;
+    int b = 1;
+    int answer = 0;
+
+    while (answer < 4000000) {
+        if (a % 2 == 0) answer += a;
+        oldA = a;
+        a += b;
+        b = oldA;
+    }
+
+    std::cout << answer << std::endl;
+}

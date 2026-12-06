@@ -1,0 +1,27 @@
+#include <iostream>
+
+int main() {
+    uint64_t number = 600851475143;
+    uint64_t divisor = 2;
+    uint64_t largest_prime = 0;
+
+    // Use multiplication instead of sqrt() to avoid floating-point bugs
+    while (divisor * divisor <= number) {
+        if (number % divisor == 0) {
+            while (number % divisor == 0) {
+                number /= divisor;
+            }
+            largest_prime = divisor;
+        }
+        divisor += 1;
+    }
+
+    // If anything is left over, that leftover prime is the absolute largest
+    if (number > 1) {
+        largest_prime = number;
+    }
+
+    std::cout << largest_prime << std::endl;
+
+    return 0;
+}
